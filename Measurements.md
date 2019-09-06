@@ -168,3 +168,27 @@ Once again only the speaker order has changed
 ```bash
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SL,SR,BL,BR,FC,X --compensate_headphones
 ```
+
+### Recording with Mono Speaker
+Recording process with a single speaker is similar to two speakers but this time a mono sine sweep sequence is needed
+```bash
+python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL --tracks=mono --length=5
+```
+
+Speakers can be recorded in any order, here we'll start from front left and continue clockwise.
+
+|                                      |                                                                                                                                                         |
+|--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![](https://i.imgur.com/SUU9X1I.png) | **Step 1** Looking 30 degrees right of the speaker. In other words the speaker is 30 degrees to your left. This is the direction of front left speaker. |
+| ![](https://i.imgur.com/RttOMLj.png) | **Step 2** Looking directly at the speaker                                                                                                              |
+| ![](https://i.imgur.com/No956Si.png) | **Step 3** Looking 30 degrees left of the speaker                                                                                                       |
+| ![](https://i.imgur.com/dvQVJsE.png) | **Step 4** Looking 90 degrees left of the speaker                                                                                                       |
+| ![](https://i.imgur.com/AIvlXNQ.png) | **Step 5** Looking 150 degrees left of the speaker                                                                                                      |
+| ![](https://i.imgur.com/o3h32v7.png) | **Step 6** Looking 150 degrees right of the speaker                                                                                                     |
+| ![](https://i.imgur.com/hSuQ8sP.png) | **Step 7** Looking 90 degrees right of the speaker                                                                                                      |
+
+
+This time there will be 7 stereo tracks in Audacity which you need to select for exporting. The speaker order in this example was the same as in surround speaker setup recording process
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FC,FR,SR,BR,BL,SL --compensate_headphones
+```
