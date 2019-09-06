@@ -39,6 +39,8 @@ Alternative to a normal USB audio interface is a digital recorders which can fun
 Finally it is possible to measuring HRIRs with digital stereo recorders which cannot act as USB audio interface but in this case you have to play the sine sweep on PC, use the recorder without being connected to PC and then manually transfer the recorded files from the recorder's SD card to PC.
 
 ### Speakers and Headphones
+![speakers](https://i.imgur.com/2KHWMA4.jpg)
+
 In theory any decent speakers and around ear headphones work but the end result will depend on the performance of the speakers and headphones.
 
 Low harmonic distortion is wanted for the speakers because measurements should be done with relatively high volume for better signal to noise ratio. Exponential sine sweep measurement method used by Impulcifer cancels out most of the harmonic distortion of the speakers but some residual distortion may remain. Frequency response and transient response is not so important because Impulcifer can do room correction better than what is physically possible with real speakers and sine sweeps don't have transients at all so that aspect of the speakers isn't modeled by HRIR. All in all speakers don't have to be expensive high-end devices but any decent affordable HiFi speaker should do the job sufficiently.
@@ -75,8 +77,8 @@ Often the level is not going to be within optimal limits the first try and if th
 
 When you have successfully recorded the frequency sweep with headphones you need to save the stereo track to a WAV file. Select the track if not selected already and go to File -> Export -> Export Selected Audio. Create a new folder inside `Impulcifer-master\data` called `my_hrir` and open the folder. Name the file as `headphones.wav` select file type as "WAV (Microsoft) 32-bit float PCM" and click Save. Audacity will ask you about the mix, if you selected custom mix from the settings earlier, and you should select the two channel output where first track is mapped to the first output channel and the second track to second output channel. ![Audacity WAV Export](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/audacity_wav_export.png)
 
-Speaker recording for a stereo setup goes exactly like the headphone recording. Unplug your headphones and set the volume on speakers to a comfortable high level. Only the original sweep sequence must be playing and to prevent Audacity from playing the headphone recording as well you need to mute it. Click the "Mute" button on the headphone recording track control panel below the delete button. Track turns grey.
+Speaker recording for a stereo setup goes exactly like the headphone recording. Unplug your headphones and set the volume on speakers to a comfortable high level. Only the original sweep sequence must be playing and to prevent Audacity from playing the headphone recording as well you need to mute it. Click the "Solo" button on the first track control panel below the delete button. All other tracks turns grey.
 
 Start recording with the same red record button, wait silently and without moving until the sweep sequence has played entirely and stop the recording with the stop button. ![Speakers Recording](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/speakers_recording.png)
 
-Check the speaker recording levels and export to a file called `recording.wav` inside the same folder. Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer.
+Check the speaker recording levels and export to a file called `recording.wav` inside the same folder. Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [usage](https://github.com/jaakkopasanen/Impulcifer#usage) section on the main page.
