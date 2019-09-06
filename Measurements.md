@@ -11,6 +11,7 @@ Microphones are placed as close to ear canal opening as possible. Having the mic
 ![Binaural microphones](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/mics.jpg)
 
 Some commercially available binaural microphones are:
+
 | Model                                                                                                                                      | Noise  | Sensitivity | Price   |
 |--------------------------------------------------------------------------------------------------------------------------------------------|--------|-------------|---------|
 | [The Sound Professionals SP-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2)                                          | 36 dB  | -30 dB      | $89     |
