@@ -118,3 +118,34 @@ Now you should have speaker recording and the headphone recording files and you 
 ```bash
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FC,FR,SR,BR,BL,SL --compensate_headphones
 ```
+
+### Recording with Stereo Speakers
+7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made which are then exported from Audacity as one WAV that has 16 tracks.
+
+Standard 7.1 surround speaker setup defines the speaker angles to be
+- **FL** 30 degrees left
+- **FC** 0 degrees, directly in front
+- **FR** 30 degrees right
+- **SR** 90 degrees right
+- **BR** 150 degrees right
+- **BL** 150 degrees left
+- **SL** 90 degrees left
+
+All but front center speaker are 60 degrees apart from it's neighbors and this is assumed and required to get the speaker angles right in the 7 channel HRIR. If the angle between the physical left speaker and the physical right speaker is less than 60 degrees, there will be more than 60 degrees between virtual side left and virtual front left, between virtual side right and virtual front right and between virtual back left and virtual back right. Having an angle greater than 60 degrees between speakers will often cause a gap in imaging in the middle of the two speakers. This might not be catastrophic because pinpoint imaging outside of front speakers is not crucial.
+
+Similarly if the angle between the physical speakers is greater than 60 degrees then there might be a gap in the center of the sound image. This is going to be a lot worse than the previous alternative because vocals and other important things are often placed in the middle of the front speakers' image. Fortunately the speaker angle can be adjusted very easily without moving the speakers. Simply move closer towards the front center for larger speaker angle or further away for smaller speaker angle.
+
+Let's take a look at the 4 stages of the recording process. This example is using sine sweep sequence with two tracks, first is the left channel and the second is the right channel. In every step the physical left speaker plays the sine sweep first, followed by a short silence and the right speaker sine sweep. Just like in stereo recording process
+
+|                                      |                                                                                                                                                                                                                                                                                                                                                                             |
+|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![](https://i.imgur.com/qa0ND1b.png) | **Step 1** Looking in the middle of the speakers. This is what is done during stereo recording process. The physical left speaker stays front left speaker and the physical right speaker stays front right speaker.                                                                                                                   |
+| ![](https://i.imgur.com/6nocIoN.png) | **Step 2** Looking 120 degrees left. The physical left speaker is at the direction of side right speaker (90 degrees right) and the physical right speaker is at the direction of back right speaker (150 degrees right).                                                                                                          |
+| ![](https://i.imgur.com/cnHP993.png) | **Step 3** Looking 120 degrees right. The physical left speaker is at the direction of back left speaker (150 degrees left) and the physical right speaker is at the direction of side left speaker (90 degrees left).                                                                                                       |
+| ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing.  |
+
+Select all four stereo tracks in Audacity and export the selected tracks as WAV file. Impulcifer is ran similarly to the previous cases but the speaker order must be adjusted
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SR,BR,BL,SL,X,FC --compensate_headphones
+```
+`X` is there in the `--speakers` to tell Impulcifer to ignore the sine sweep played on the left speaker during step 4. Step 4 could have been done by looking directly at the left speaker in which case the speaker order would have been `--speakers=FL,FR,SR,BR,BL,SL,FC,X`.
