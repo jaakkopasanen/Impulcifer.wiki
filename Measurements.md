@@ -3,6 +3,8 @@ Welcome to the measurement guide. Here you'll find instructions and comments abo
 ## Measurement Gear
 Binaural microphones, audio interface, headphones and speakers are required to measure HRIR. Optionally you can have a calibrated measurement microphone for doing room correction.
 
+Recommendation here is, if you can afford it, to buy Sound Professionals MS-TFB-2 binaural microphones with XLR connectors and Behringer UMC202HD audio interface.
+
 ### Microphones
 Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. They have a small electret capsule and a plastic hook which helps securing the microphones. Pictured below is the basic model with cable taped to a loop in order to get the cable exit ears from front and help further hold the microphones in place.
 
@@ -33,6 +35,8 @@ Low noise is very desirable for the binaural microphones because lower noise mea
 Audio interface is the microphone input for the PC. Excellent noise performance can be had very cheaply with [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) but other popular options such as [Focusrite 2i2 2.Gen](https://www.youtube.com/watch?v=FdH5cnjmfUc) should work just as well. Just make sure the audio interface has two microphone inputs!
 
 As mentioned above, most USB audio interfaces don't have plug-in power for electret mics and cannot be used with them without adapters. It is possible to buy or build an adapter which converts phantom power from XLR to plug-in power on 3.5 mm stereo jack, use mics which have this built in or use a battery box which provides the plug-in power.
+
+**When using audio interface that can provide phantom power make sure you never, ever have it turned on if you are about to plug in anything else than microphones which require phantom power! 48 volts is enough to fry any electronics device!**
 
 Alternative to a normal USB audio interface is a digital recorders which can function as a USB audio interface. Most digital recorders cannot so the options here are limited. One suitable option is [Zoom H1n](https://www.zoom-na.com/products/field-video-recording/field-recording/zoom-h1n-handy-recorder) although optimal results cannot be guaranteed since H1n has a whopping 20 dB higher input noise than Behringer UMC202HD.
 
@@ -81,4 +85,24 @@ Speaker recording for a stereo setup goes exactly like the headphone recording. 
 
 Start recording with the same red record button, wait silently and without moving until the sweep sequence has played entirely and stop the recording with the stop button. ![Speakers Recording](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/speakers_recording.png)
 
-Check the speaker recording levels and export to a file called `recording.wav` inside the same folder. Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [usage](https://github.com/jaakkopasanen/Impulcifer#usage) section on the main page.
+Check the speaker recording levels and export to a file called `recording.wav` inside the same folder.
+
+Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [usage](https://github.com/jaakkopasanen/Impulcifer#usage) section on the main page.
+
+## Surround Speaker Setups
+There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
+
+### Recording with Surround Speakers
+The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
+
+Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required and since Audacity cannot play more than two channels at a time, VLC is required for the playback. Recording is still done with Audacity.
+
+Multi-channel sine sweep sequence can be generated with `impulse_response_estimator.py`
+```bash
+python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL,FC,FR,SR,BR,BL,SL --tracks=7.1 --length=5
+```
+This will generate file where the sine sweeps in the order given by `--speakers`, so starting from front left and continuing clock-wise. Output test signal and the sequence will be written to `data` folder.
+
+Open the generated sine sweep sequence file `data\sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav` in VLC media player and stop the playback if it started automatically. Next open Audacity without any files opened (empty project). To play and record at the same time you have to first start recording in audacity and immediately after start playback in VLC from the beginning of the file. Impulcifer has a small tolerance for delays but it's better to be quite fast. You can have both windows open side by side, keep Audacity as the "active" window and move mouse cursor on top of play button on VLC. Then hit Shift+R to start recording in Audacity and click mouse button immediately after to start playback in VLC. You should have sine sweep sequence playing and Audacity recording a new track. You can of course continue on the same Audacity project if you made headphone compensation again and you have it already open, just remember to mute all tracks avoid playing them.
+
+![VLC and Audacity](https://i.imgur.com/wUIIbma.png)
