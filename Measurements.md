@@ -87,7 +87,10 @@ Start recording with the same red record button, wait silently and without movin
 
 Check the speaker recording levels and export to a file called `recording.wav` inside the same folder.
 
-Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [usage](https://github.com/jaakkopasanen/Impulcifer#usage) section on the main page.
+Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer.
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR --compensate_headphones
+```
 
 ## Surround Speaker Setups
 There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
@@ -106,3 +109,12 @@ This will generate file where the sine sweeps in the order given by `--speakers`
 Open the generated sine sweep sequence file `data\sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav` in VLC media player and stop the playback if it started automatically. Next open Audacity without any files opened (empty project). To play and record at the same time you have to first start recording in audacity and immediately after start playback in VLC from the beginning of the file. Impulcifer has a small tolerance for delays but it's better to be quite fast. You can have both windows open side by side, keep Audacity as the "active" window and move mouse cursor on top of play button on VLC. Then hit Shift+R to start recording in Audacity and click mouse button immediately after to start playback in VLC. You should have sine sweep sequence playing and Audacity recording a new track. You can of course continue on the same Audacity project if you made headphone compensation again and you have it already open, just remember to mute all tracks avoid playing them.
 
 ![VLC and Audacity](https://i.imgur.com/wUIIbma.png)
+
+When the recording has finished, select the track and export it as WAV (File > Export > Export selected tracks).
+
+![Surround recording](https://i.imgur.com/n811FqC.png)
+
+Now you should have speaker recording and the headphone recording files and you can create 7 channel HRIR with Impulcifer
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FC,FR,SR,BR,BL,SL --compensate_headphones
+```
