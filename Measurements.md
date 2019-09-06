@@ -144,8 +144,27 @@ Let's take a look at the 4 stages of the recording process. This example is usin
 | ![](https://i.imgur.com/cnHP993.png) | **Step 3** Looking 120 degrees right. The physical left speaker is at the direction of back left speaker (150 degrees left) and the physical right speaker is at the direction of side left speaker (90 degrees left).                                                                                                       |
 | ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing.  |
 
-Select all four stereo tracks in Audacity and export the selected tracks as WAV file. Impulcifer is ran similarly to the previous cases but the speaker order must be adjusted
+Select all four stereo tracks in Audacity and export the selected tracks as WAV file.
+
+![Surround Recording with Stereo Speakers](https://i.imgur.com/eHP5hJ4.png)
+
+Impulcifer is ran similarly to the previous cases but the speaker order must be adjusted
 ```bash
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SR,BR,BL,SL,X,FC --compensate_headphones
 ```
 `X` is there in the `--speakers` to tell Impulcifer to ignore the sine sweep played on the left speaker during step 4. Step 4 could have been done by looking directly at the left speaker in which case the speaker order would have been `--speakers=FL,FR,SR,BR,BL,SL,FC,X`.
+
+#### Moving Speakers around
+Alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
+
+|                                      |                                                                                                                                                                                                                                        |
+|--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![](https://i.imgur.com/qa0ND1b.png) | **Step 1** Normal front speaker recording.                                                                                                                                                                                             |
+| ![](https://i.imgur.com/gROySIX.png) | **Step 2** The physical left speaker moved to left side and the physical right speaker moved to the right side.                                                                                                                        |
+| ![](https://i.imgur.com/QBYaSF9.png) | **Step 3** The physical left speaker moved to the location of back left speaker and the physical right speaker moved to the location of the back right speaker.                                                                        |
+| ![](https://i.imgur.com/6MY7OZk.png) | **Step 4** The physical left speaker moved to the center and the physical right speaker is at it's own position. The sine sweep played at the right speaker will be ignored because we already have the front right speaker recording. |
+
+Once again only the speaker order has changed
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SL,SR,BL,BR,FC,X --compensate_headphones
+```
