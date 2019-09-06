@@ -1,7 +1,7 @@
 Welcome to the measurement guide. Here you'll find instructions and comments about what gear is needed and how to do the measurement using Audacity. Guide goes through the measurement principles using a stereo recording for simplicity. Surround recordings with one, two or multiple speakers is detailed after the stereo recording. If you have access to a surround setup, it's recommended to limit things which could go wrong and do the stereo recording first and do the surround setup recording only after that.
 
 ## Measurement Gear
-Binaural microphones, audio interface, headphones and speakers are required to measure HRIR.
+Binaural microphones, audio interface, headphones and speakers are required to measure HRIR. Optionally you can have a calibrated measurement microphone for doing room correction.
 
 ### Microphones
 Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. They have a small electret capsule and a plastic hook which helps securing the microphones. Pictured below is the basic model with cable taped to a loop in order to get the cable exit ears from front and help further hold the microphones in place.
@@ -11,17 +11,20 @@ Microphones are placed as close to ear canal opening as possible. Having the mic
 ![Binaural microphones](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/mics.jpg)
 
 Some commercially available binaural microphones are:
-- [The Sound Professionals SP-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) with 36 dB noise and -30 dB sensitivity
-- [The Sound Professionals SP-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2-BLK-HS-MOG-XLR)
-- [The Sound Professionals MS-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2) with 19 dB noise and -32 dB sensitivity
-- [The Sound Professionals MS-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2-MOG-XLR)
-- [Roland CS-10EM](https://www.roland.com/us/products/cs-10em/) with < 34 dB noise and -40 dB sensitivity
-- [Microphone Madness MM-BS-8](https://www.microphonemadness.com/mm-bsm-8-true-natural-over-the-ear-in-ear-binaural-stereo-microphones.html) with 32 dB equivalent noise and -35 db sensitivity
-- [Soundman binaural microphone line-up](http://www.soundman.de/en/products/)
-- [Core Sound binaural microphones](http://www.core-sound.com/mics/1.php) with 30 dB noise
-- [Core Sound high-end binaural microphones](http://www.core-sound.com/bk/1.php) with 28 dB noise for 4060 capsule and 23 dB noise for 4061 capsule
+| Model                                                                                                                                      | Noise  | Sensitivity | Price   |
+|--------------------------------------------------------------------------------------------------------------------------------------------|--------|-------------|---------|
+| [The Sound Professionals SP-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2)                                          | 36 dB  | -30 dB      | $89     |
+| [The Sound Professionals SP-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2-BLK-HS-MOG-XLR)                  | 36 dB  | -30 dB      | $199.95 |
+| [The Sound Professionals MS-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2)                                          | 19 dB  | -32 dB      | $149.95 |
+| [The Sound Professionals MS-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2-MOG-XLR)                         | 19 dB  | -32 dB      | $259.95 |
+| [Roland CS-10EM](https://www.roland.com/us/products/cs-10em/)                                                                              | <34 dB | -40 dB      | ~$80    |
+| [Microphone Madness MM-BS-8](https://www.microphonemadness.com/mm-bsm-8-true-natural-over-the-ear-in-ear-binaural-stereo-microphones.html) | 32 dB  | -35 db      | $99     |
+| [Soundman binaural microphone line-up](http://www.soundman.de/en/products/)                                                                |        |             | €65-145 |
+| [Core Sound binaural microphones](http://www.core-sound.com/mics/1.php)                                                                    | 30 dB  | -66 dB      | $230    |
+| [Core Sound high-end binaural microphones with 4060 capsule](http://www.core-sound.com/bk/1.php)                                           | 28 dB  | 20 mV/Pa    | $990    |
+| [Core Sound high-end binaural microphones with 4061 capsule](http://www.core-sound.com/bk/1.php)                                           | 23 dB  | 6 mV/Pa     | $990    |
 
-Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. All of these mics are electet microphones are as such require bias voltage (plug-in power) between 5 to 12 volts. These are typically designed to be used with digital recorders. The Sound Professionals mics with XLR connectors can be used with normal USB audio interfaces which offer significantly lower equivalent input noise performance than digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules.
+Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. The Sound Professionals mics with XLR connectors can be used with normal USB audio interfaces which offer significantly lower equivalent input noise performance than digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. Also Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. Core sound also have a separate product for turning phantom power and XLR connectors to a plug-in power and TRS jack.
 
 ### Audio Interface
 Audio interface is the microphone input for the PC. As mentioned above most USB audio interfaces don't have plug-in power for electret mics and cannot be used with them without adapters. It is possible to buy or build an adapter which converts phantom power from XLR to plug-in power on 3.5 mm stereo jack or use mics which have this built in. Excellent noise performance can be had very cheaply with [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) but other popular options such as [Focusrite 2i2 2.Gen](https://www.youtube.com/watch?v=FdH5cnjmfUc) should work just as well.
