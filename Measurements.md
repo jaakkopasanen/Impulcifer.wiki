@@ -69,7 +69,7 @@ Once you have the settings configured you can start recording. Open up exponenti
 
 Input and output devices should be correctly selected if you set them as default devices in Windows Sound Settings but check once more in the tool bar that input and output device is correct (Zoom H1n in this case) and "2 (Stereo) Recording" is selected as the recording format for the input device.
 
-Now you're ready to start recording. Headphones should be measured first because putting the headphones on and taking them off might move the microphones if they are not secured well and while this isn't necessarily catastrophic we'll want the microphones to be in the same position for both the headphone measurement and the speaker measurement.
+Now you're ready to start recording. Headphones should be measured first because putting the headphones on and taking them off might move the microphones if they are not secured well and while this isn't necessarily catastrophic we'll want the microphones to be in the same position for both the headphone measurement and the speaker measurement. For this reason the headphone measurement has to be made again every time they are taken off, so you cannot reuse headphone measurement from one measurement session with the future measurements.
 
 Put on your headphones and set the output volume to a comfortable high level. High volume is better because it ensures higher signal to noise ratio but the volume shouldn't be so high that listening to the sine sweep is uncomfortable. Also too high volume might cause significant distortion on certain headphones and speakers. If you have any existing audio processing going on, you should disable them now.
 
