@@ -92,7 +92,7 @@ python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-4800
 ### Surround HRIRs
 There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
 
-#### Recording with Surround Speakers
+### Recording with Surround Speakers
 The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
 
 Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required which can be generated if it doesn't exist in data folder
@@ -114,7 +114,7 @@ Impulcifer reads the speaker order from the file name so the processing step sta
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
-#### Recording with Stereo Speakers
+### Recording with Stereo Speakers
 7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
 
 Standard 7.1 surround speaker setup defines the speaker angles to be
@@ -144,7 +144,7 @@ Once again command for processing stays the same
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
-##### Moving Speakers Around
+#### Moving Speakers Around
 An alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
 
 |                                      |                                                                                                                                                                                                                                                                                                         |
@@ -153,3 +153,28 @@ An alternative way to the panorama method above is to move the speakers around i
 | ![](https://i.imgur.com/gROySIX.png) | **Step 2** The physical left speaker moved to left side and the physical right speaker moved to the right side. Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/SL,SR.wav"`.                                                 |
 | ![](https://i.imgur.com/QBYaSF9.png) | **Step 3** The physical left speaker moved to the location of back left speaker and the physical right speaker moved to the location of the back right speaker. Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BL,BR.wav"`. |
 | ![](https://i.imgur.com/6MY7OZk.png) | **Step 4** The physical left speaker moved to the center and the physical right speaker is at it's own position. The sine sweep won't be played at the right speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`. |
+
+Processing is the same old
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+```
+
+### Recording with Mono Speaker
+Recording process with a single speaker is similar to two speakers but this time sine sweep is played only on one speaker, either left or right. This guide assumes the single speaker is connected to left speaker terminals in the amplifier thus we'll play sine sweeps on the left channel.
+
+Speakers can be recorded in any order, here we'll start from front left and continue clockwise.
+
+|                                      |                                                                                                                                                                                                                                                                                           |
+|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![](https://i.imgur.com/SUU9X1I.png) | **Step 1** Looking 30 degrees right of the speaker. In other words the speaker is 30 degrees to your left. This is the direction of front left speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL.wav"`. |
+| ![](https://i.imgur.com/RttOMLj.png) | **Step 2** Looking directly at the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`.                                                                                                             |
+| ![](https://i.imgur.com/No956Si.png) | **Step 3** Looking 30 degrees left of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FR.wav"`.                                                                                                      |
+| ![](https://i.imgur.com/dvQVJsE.png) | **Step 4** Looking 90 degrees left of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/SR.wav"`.                                                                                                      |
+| ![](https://i.imgur.com/AIvlXNQ.png) | **Step 5** Looking 150 degrees left of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BR.wav"`.                                                                                                     |
+| ![](https://i.imgur.com/o3h32v7.png) | **Step 6** Looking 150 degrees right of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BL.wav"`.                                                                                                    |
+| ![](https://i.imgur.com/hSuQ8sP.png) | **Step 7** Looking 90 degrees right of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/SL.wav"`.                                                                                                     |
+
+And the processing goes as usual
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+```
