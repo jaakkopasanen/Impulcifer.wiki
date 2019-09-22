@@ -104,9 +104,10 @@ Alternative way to the panorama method above is to move the speakers around in t
 | ![](https://i.imgur.com/QBYaSF9.png) | **Step 3** The physical left speaker moved to the location of back left speaker and the physical right speaker moved to the location of the back right speaker.                                                                        |
 | ![](https://i.imgur.com/6MY7OZk.png) | **Step 4** The physical left speaker moved to the center and the physical right speaker is at it's own position. The sine sweep played at the right speaker will be ignored because we already have the front right speaker recording. |
 
-Once again only the speaker order has changed
+Once again the speaker order has changed and the file needs to have name `FL,FR,SL,SR,BL,BR,FC,X.wav`.
+
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SL,SR,BL,BR,FC,X --compensate_headphones
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
 ## Recording with Mono Speaker
