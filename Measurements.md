@@ -80,6 +80,8 @@ All available devices can be listed
 python -m sounddevice
 ```
 
+If recorder fails to work even after playing around with sound devices and host APIs you might need to fall back to the old way of [Recording with Audacity](https://github.com/jaakkopasanen/Impulcifer/wiki/Recording-with-Audacity).
+
 ### Stereo HRIR
 It's wise to start by recording and processing a simple stereo HRIR which doesn't include any surround channels. This is a simpler introduction into the recording process and once you have the stereo HRIR nailed down you can continue to multi-channel HRIRs.
 
