@@ -61,6 +61,25 @@ Next go to Recording tab on Windows sound settings, select your input device (au
 ## Recording with recorder.py
 `recorder.py` is Impulcifers own playback and recording utility. It's used from command line but has been developed specifically for recording HRIRs. A single command with 7.1 speaker system can do the whole recording process.
 
+By default `recorder.py` uses system default input and output sound devices but these can also be specified if needed
+```bash
+python recorder.py --input_device="Zoom H1n" --output_device="Speakers (ODAC-revB USB DAC)"
+```
+On Windows the audio host API can be selected
+```bash
+python recorder.py --host_api=WASAPI
+```
+host API can be included in the device parameters as well in which case it will override the `--host_api` parameter
+```bash
+python recorder.py --input_device="Zoom H1n DirectSound"
+```
+In most cases you should not need to specify devices or host API and things should work just fine by using the system default devices. These options are given in case you run into problems and are getting device not found errors or if the playback or recording is not working.
+
+All available devices can be listed
+```bash
+python -m sounddevice
+```
+
 ### Stereo HRIR
 It's wise to start by recording and processing a simple stereo HRIR which doesn't include any surround channels. This is a simpler introduction into the recording process and once you have the stereo HRIR nailed down you can continue to multi-channel HRIRs.
 
