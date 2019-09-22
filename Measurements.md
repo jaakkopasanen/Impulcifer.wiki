@@ -97,7 +97,7 @@ Headphone recording is the same for all of the recording setups and won't be rep
 python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
 ```
 
-### Recording with Surround Speakers
+#### Recording with Surround Speakers
 The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
 
 Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required which can be generated if it doesn't exist in data folder
@@ -115,7 +115,7 @@ Impulcifer reads the speaker order from the file name so the processing step sta
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
-### Recording with Stereo Speakers
+#### Recording with Stereo Speakers
 7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
 
 Standard 7.1 surround speaker setup defines the speaker angles to be
@@ -145,7 +145,7 @@ Once again command for processing stays the same
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
-#### Moving Speakers Around
+##### Moving Speakers Around
 An alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
 
 |                                      |                                                                                                                                                                                                                                                                                                         |
@@ -160,7 +160,7 @@ Processing is the same old
 python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
-### Recording with Mono Speaker
+#### Recording with Mono Speaker
 Recording process with a single speaker is similar to two speakers but this time sine sweep is played only on one speaker, either left or right. This guide assumes the single speaker is connected to left speaker terminals in the amplifier thus we'll play sine sweeps on the left channel.
 
 Speakers can be recorded in any order, here we'll start from front left and continue clockwise.
