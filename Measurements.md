@@ -60,3 +60,74 @@ Next go to Recording tab on Windows sound settings, select your input device (au
 
 ## Recording with recorder.py
 `recorder.py` is Impulcifers own playback and recording utility. It's used from command line but has been developed specifically for recording HRIRs. A single command with 7.1 speaker system can do the whole recording process.
+
+### Stereo HRIR
+It's wise to start by recording and processing a simple stereo HRIR which doesn't include any surround channels. This is a simpler introduction into the recording process and once you have the stereo HRIR nailed down you can continue to multi-channel HRIRs.
+
+When you have your sound devices set up like described above, you can start recording. Headphones should be measred first because putting the headphones on and taking them off might move the microphones if they are not secured well and while this isn't necessarily catastrophic we'll want the microphones to be in the same position for both the headphone measurement and the speaker measurement. For this reason the headphone measurement has to be made again every time they are taken off, so you cannot reuse headphone measurement from one measurement session with the future measurements.
+
+Put on your headphones and set the output volume to a comfortable high level. High volume is better because it ensures higher signal to noise ratio but the volume shouldn't be so high that listening to the sine sweep is uncomfortable. Also too high volume might cause significant distortion on certain headphones and speakers. `recorder.py` doesn't have volume adjustment but instead it always blasts full strength signal. Volume control has to be done with operating system volume control or with the physical volume knob of the amplifier. If you have any existing audio processing going on, you should disable them now.
+
+Run recorder:
+```bash
+python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
+```
+This will play ascending sine sweep first on the left side and then on the right. Recorder will also record microphones at the same time and save the recorded audio into `headphones.wav` file in `my_hrir` folder.
+
+Recorder will report the recording headroom at the end. Headroom should ideally be close to 0.0 dB without actually being that. If the reported headroom is 0.0 dB, this in most cases means the audio clipped and the recording is ruined. In this case adjust microphone level down and re-run the recording. You can also try increase headphone volume or microphone level if the headroom is a lot larger than 6 dB.
+
+Speaker recording for a stereo setup goes exactly like the headphone recording. Unplug and take off your headphones and set the volume on speakers to a comfortable high level.
+
+Run recorder again with different output file:
+```bash
+python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL,FR.wav"
+```
+You should hear frequency sweep first from the left speaker and then from the right speaker. Check the headroom and adjust speaker volume or microphone level if needed.
+
+Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer.
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+```
+
+### Surround HRIRs
+There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
+
+#### Recording with Surround Speakers
+The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
+
+Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required which can be generated if it doesn't exist in data folder
+```bash
+python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL,FC,FR,SR,BR,BL,SL --tracks=7.1 --length=5
+```
+This will generate file where the sine sweeps in the order given by --speakers, so starting from front left and continuing clock-wise. Output test signal and the sequence will be written to data folder.
+
+Headphone recording is the same
+```bash
+python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
+```
+but speaker recording requires different sweep sequence file and needs to write a file whose name matches recorded speakers
+```bash
+python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL,FC,FR,SR,BR,BL,SL.wav"
+```
+Impulcifer reads the speaker order from the file name so the processing step stays the same
+```bash
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+```
+
+#### Recording with Stereo Speakers
+7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
+
+Standard 7.1 surround speaker setup defines the speaker angles to be
+- FL 30 degrees left
+- FC 0 degrees, directly in front
+- FR 30 degrees right
+- SR 90 degrees right
+- BR 150 degrees right
+- BL 150 degrees left
+- SL 90 degrees left
+
+All but front center speaker are 60 degrees apart from it's neighbors and this is assumed and required to get the speaker angles right in the 7 channel HRIR. If the angle between the physical left speaker and the physical right speaker is less than 60 degrees, there will be more than 60 degrees between virtual side left and virtual front left, between virtual side right and virtual front right and between virtual back left and virtual back right. Having an angle greater than 60 degrees between speakers will often cause a gap in imaging in the middle of the two speakers. This might not be catastrophic because pinpoint imaging outside of front speakers is not crucial.
+
+Similarly if the angle between the physical speakers is greater than 60 degrees then there might be a gap in the center of the sound image. This is going to be a lot worse than the previous alternative because vocals and other important things are often placed in the middle of the front speakers' image. Fortunately the speaker angle can be adjusted very easily without moving the speakers. Simply move closer towards the front center for larger speaker angle or further away for smaller speaker angle.
+
+Let's take a look at the 4 stages of the recording process. This example is using sine sweep sequence with two tracks, first is the left channel and the second is the right channel. In every step the physical left speaker plays the sine sweep first, followed by a short silence and the right speaker sine sweep. Just like in stereo recording process
