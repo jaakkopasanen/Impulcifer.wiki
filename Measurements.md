@@ -119,13 +119,13 @@ python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-4800
 7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
 
 Standard 7.1 surround speaker setup defines the speaker angles to be
-- FL 30 degrees left
-- FC 0 degrees, directly in front
-- FR 30 degrees right
-- SR 90 degrees right
-- BR 150 degrees right
-- BL 150 degrees left
-- SL 90 degrees left
+- **FL** 30 degrees left
+- **FC** 0 degrees, directly in front
+- **FR** 30 degrees right
+- **SR** 90 degrees right
+- **BR** 150 degrees right
+- **BL** 150 degrees left
+- **SL** 90 degrees left
 
 All but front center speaker are 60 degrees apart from it's neighbors and this is assumed and required to get the speaker angles right in the 7 channel HRIR. If the angle between the physical left speaker and the physical right speaker is less than 60 degrees, there will be more than 60 degrees between virtual side left and virtual front left, between virtual side right and virtual front right and between virtual back left and virtual back right. Having an angle greater than 60 degrees between speakers will often cause a gap in imaging in the middle of the two speakers. This might not be catastrophic because pinpoint imaging outside of front speakers is not crucial.
 
