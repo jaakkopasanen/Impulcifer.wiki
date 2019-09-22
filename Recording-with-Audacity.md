@@ -24,11 +24,11 @@ Speaker recording for a stereo setup goes exactly like the headphone recording. 
 
 Start recording with the same red record button, wait silently and without moving until the sweep sequence has played entirely and stop the recording with the stop button. ![Speakers Recording](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/speakers_recording.png)
 
-Check the speaker recording levels and export to a file called `recording.wav` inside the same folder.
+Check the speaker recording levels and export to a file called `FL,FR.wav` inside the same folder.
 
 Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer.
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR --compensate_headphones
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
 ## Surround Speaker Setups
@@ -49,13 +49,13 @@ Open the generated sine sweep sequence file `data\sweep-seg-FL,FC,FR,SR,BR,BL,SL
 
 ![VLC and Audacity](https://i.imgur.com/wUIIbma.png)
 
-When the recording has finished, select the track and export it as WAV (File > Export > Export selected tracks).
+When the recording has finished, select the track and export it as WAV called `FL,FC,FR,SR,BR,BL,SL.wav`(File > Export > Export selected tracks).
 
 ![Surround recording](https://i.imgur.com/n811FqC.png)
 
 Now you should have speaker recording and the headphone recording files and you can create 7 channel HRIR with Impulcifer
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FC,FR,SR,BR,BL,SL --compensate_headphones
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
 
 ## Recording with Stereo Speakers
@@ -83,15 +83,16 @@ Let's take a look at the 4 stages of the recording process. This example is usin
 | ![](https://i.imgur.com/cnHP993.png) | **Step 3** Looking 120 degrees right. The physical left speaker is at the direction of back left speaker (150 degrees left) and the physical right speaker is at the direction of side left speaker (90 degrees left).                                                                                                       |
 | ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing.  |
 
-Select all four stereo tracks in Audacity and export the selected tracks as WAV file.
+Select all four stereo tracks in Audacity and export the selected tracks as WAV file called `FL,FR,SR,BR,BL,SL,X,FC.wav`.
+
+`X` is there in the `--speakers` to tell Impulcifer to ignore the sine sweep played on the left speaker during step 4. Step 4 could have been done by looking directly at the left speaker in which case the speaker order would have been `--speakers=FL,FR,SR,BR,BL,SL,FC,X`.
 
 ![Surround Recording with Stereo Speakers](https://i.imgur.com/eHP5hJ4.png)
 
-Impulcifer is ran similarly to the previous cases but the speaker order must be adjusted
+Impulcifer is ran similarly to the previous cases
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FR,SR,BR,BL,SL,X,FC --compensate_headphones
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
-`X` is there in the `--speakers` to tell Impulcifer to ignore the sine sweep played on the left speaker during step 4. Step 4 could have been done by looking directly at the left speaker in which case the speaker order would have been `--speakers=FL,FR,SR,BR,BL,SL,FC,X`.
 
 ### Moving Speakers around
 Alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
@@ -127,7 +128,7 @@ Speakers can be recorded in any order, here we'll start from front left and cont
 | ![](https://i.imgur.com/hSuQ8sP.png) | **Step 7** Looking 90 degrees right of the speaker                                                                                                      |
 
 
-This time there will be 7 stereo tracks in Audacity which you need to select for exporting. The speaker order in this example was the same as in surround speaker setup recording process
+This time there will be 7 stereo tracks in Audacity which you need to select for exporting. The speaker order in this example was the same as in surround speaker setup recording process so export the tracks into a file called `FL,FC,FR,SR,BR,BL,SL.wav`
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav --speakers=FL,FC,FR,SR,BR,BL,SL --compensate_headphones
+python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
 ```
