@@ -92,6 +92,11 @@ python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-4800
 ### Surround HRIRs
 There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
 
+Headphone recording is the same for all of the recording setups and won't be repeated later in the guide. This is the first step of any HRIR recording process.
+```bash
+python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
+```
+
 ### Recording with Surround Speakers
 The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
 
@@ -101,11 +106,7 @@ python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL,FC
 ```
 This will generate file where the sine sweeps in the order given by --speakers, so starting from front left and continuing clock-wise. Output test signal and the sequence will be written to data folder.
 
-Headphone recording is the same
-```bash
-python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
-```
-but speaker recording requires different sweep sequence file and needs to write a file whose name matches recorded speakers
+Speaker recording requires different sweep sequence file and needs to write a file whose name matches recorded speakers
 ```bash
 python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL,FC,FR,SR,BR,BL,SL.wav"
 ```
