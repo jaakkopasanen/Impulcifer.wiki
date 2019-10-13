@@ -133,7 +133,7 @@ python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz
 ```
 Impulcifer reads the speaker order from the file name so the processing step stays the same
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
 
 #### Recording with Stereo Speakers
@@ -163,7 +163,7 @@ Let's take a look at the 4 stages of the recording process. This example is usin
 
 Once again command for processing stays the same
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
 
 ##### Moving Speakers Around
@@ -178,7 +178,7 @@ An alternative way to the panorama method above is to move the speakers around i
 
 Processing is the same old
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
 
 #### Recording with Mono Speaker
@@ -198,5 +198,5 @@ Speakers can be recorded in any order, here we'll start from front left and cont
 
 And the processing goes as usual
 ```bash
-python impulcifer.py --dir_path=data\my_hrir --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav
+python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
