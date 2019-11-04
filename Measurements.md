@@ -26,7 +26,7 @@ Some commercially available binaural microphones are:
 | [Core Sound binaural microphones](http://www.core-sound.com/mics/1.php)                                                                      | 30 dB  | -66 dB      | $230    |
 | [Core Sound high-end binaural microphones with 4060 capsule](http://www.core-sound.com/bk/1.php)                                             | 28 dB  | -34 dB      | $990    |
 | [Core Sound high-end binaural microphones with 4061 capsule](http://www.core-sound.com/bk/1.php)                                             | 23 dB  | -44 dB      | $990    |
-| [Primo EM258 capsules (DIY option)](https://micbooster.com/primo-microphone-capsules/88-primo-em258n-6-mm-omni-electret-capsules-fc033.html) | 20 dB  | -32 dB      | $14     |
+| [Primo EM258 capsules (DIY option)](https://micbooster.com/primo-microphone-capsules/88-primo-em258n-6-mm-omni-electret-capsules-fc033.html) | 20 dB  | -32 dB      | $21     |
 
 
 
