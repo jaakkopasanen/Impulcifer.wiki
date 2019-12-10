@@ -126,7 +126,7 @@ The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all
 
 Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required which can be generated if it doesn't exist in data folder
 ```bash
-python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL,FC,FR,SR,BR,BL,SL --tracks=7.1 --length=5
+python impulse_response_estimator.py --dir_path=data --fs=48000 --speakers=FL,FC,FR,SR,BR,BL,SL --tracks=7.1 --duration=5
 ```
 This will generate file where the sine sweeps in the order given by --speakers, so starting from front left and continuing clock-wise. Output test signal and the sequence will be written to data folder.
 
