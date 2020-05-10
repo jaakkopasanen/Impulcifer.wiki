@@ -8,7 +8,7 @@ Recommendation here is, if you can afford it, to buy Sound Professionals MS-TFB-
 ### Microphones
 Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. They have a small electret capsule and a plastic hook which helps securing the microphones. Pictured below is the basic model with cable taped to a loop in order to get the cable exit ears from front and help further hold the microphones in place.
 
-Microphones are placed as close to ear canal opening as possible. Having the mics too far away from the ear canal could affect how the outer ear affects the sound and having the mics crammed too tightly into the ear canal could have huge dampening effect on the high frequencies.
+Microphones are placed at the ear canal opening or inside the ear canal. Having the mics too far out away from the ear canal could affect how the outer ear affects the sound.
 
 ![Binaural microphones](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/mics.jpg)
 
@@ -28,9 +28,9 @@ Some commercially available binaural microphones are:
 | [Core Sound high-end binaural microphones with 4060 capsule](http://www.core-sound.com/bk/1.php)                                             | 28 dB  | -34 dB      | $990    |
 | [Core Sound high-end binaural microphones with 4061 capsule](http://www.core-sound.com/bk/1.php)                                             | 23 dB  | -44 dB      | $990    |
 
-Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders.
+Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. The noise figures in the table above are not to be trusted blindly. The cheapest sound professionals mics [were tested](https://imgur.com/a/um0wC2P) to provide significantly better noise floor than Primo EM 258 mics even though Primo advertizes a lot lower noise floor for their mics!
 
-USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
+All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
 
 ### Audio Interface
 ![Audio interface](https://images-na.ssl-images-amazon.com/images/I/71f0bReXkOL._SL1500_.jpg)
