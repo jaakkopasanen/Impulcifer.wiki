@@ -20,24 +20,22 @@ Some commercially available binaural microphones are:
 | [The Sound Professionals SP-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2-BLK-HS-MOG-XLR)                    | 36 dB  | -30 dB      | $199.95 |
 | [The Sound Professionals MS-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2)                                            | 19 dB  | -32 dB      | $149.95 |
 | [The Sound Professionals MS-TFB-2 with XLR](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2-MOG-XLR)                           | 19 dB  | -32 dB      | $259.95 |
+| [Primo EM258](https://micbooster.com/primo-microphone-capsules/97-primo-em258-mono-module-with-35mm-plug-10m.html)                           | 20 dB  | -32 dB      | $21     |
 | [Roland CS-10EM](https://www.roland.com/us/products/cs-10em/)                                                                                | <34 dB | -40 dB      | ~$80    |
 | [Microphone Madness MM-BS-8](https://www.microphonemadness.com/mm-bsm-8-true-natural-over-the-ear-in-ear-binaural-stereo-microphones.html)   | 32 dB  | -35 db      | $99     |
 | [Soundman binaural microphone line-up](http://www.soundman.de/en/products/)                                                                  | ?      | ?           | €65-145 |
 | [Core Sound binaural microphones](http://www.core-sound.com/mics/1.php)                                                                      | 30 dB  | -66 dB      | $230    |
 | [Core Sound high-end binaural microphones with 4060 capsule](http://www.core-sound.com/bk/1.php)                                             | 28 dB  | -34 dB      | $990    |
 | [Core Sound high-end binaural microphones with 4061 capsule](http://www.core-sound.com/bk/1.php)                                             | 23 dB  | -44 dB      | $990    |
-| [Primo EM258 capsules (DIY option)](https://micbooster.com/primo-microphone-capsules/88-primo-em258n-6-mm-omni-electret-capsules-fc033.html) | 20 dB  | -32 dB      | $21     |
 
+Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders.
 
-
-Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. The Sound Professionals mics with XLR connectors can be used with normal USB audio interfaces which offer significantly lower equivalent input noise performance than digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. Core sound also has a separate product for turning phantom power and XLR connectors to a plug-in power and TRS jack.
+USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
 
 ### Audio Interface
 ![Audio interface](https://images-na.ssl-images-amazon.com/images/I/71f0bReXkOL._SL1500_.jpg)
 
 Audio interface is the microphone input for the PC. Excellent noise performance can be had very cheaply with [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) but other popular options such as [Focusrite 2i2 2.Gen](https://www.youtube.com/watch?v=FdH5cnjmfUc) should work just as well. Just make sure the audio interface has two microphone inputs!
-
-As mentioned above, most USB audio interfaces don't have plug-in power for electret mics and cannot be used with them without adapters. It is possible to buy or build an adapter which converts phantom power from XLR to plug-in power on 3.5 mm stereo jack, use mics which have this built in or use a battery box which provides the plug-in power.
 
 **When using audio interface that can provide phantom power make sure you never, ever have it turned on if you are about to plug in anything else than microphones which require phantom power! 48 volts is enough to fry any electronics device!**
 
