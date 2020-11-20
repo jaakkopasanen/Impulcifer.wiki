@@ -1,12 +1,14 @@
-Welcome to the measurement guide. Here you'll find instructions and comments about what gear is needed and how to do the measurement using Audacity. Guide goes through the measurement principles using a stereo recording for simplicity. Surround recordings with one, two or multiple speakers is detailed after the stereo recording. If you have access to a surround setup, it's recommended to limit things which could go wrong and do the stereo recording first and do the surround setup recording only after that.
+Welcome to the measurement guide. Here you'll find instructions and comments about what gear is needed and how to do the measurements yourself. This guide goes first through the measurement principles using a stereo recording for simplicity. Surround recordings with one, two or multiple speakers is detailed after the stereo recording. Measurements for room correction are shown at the end.
+
+The recordings cannot be used as is but need to be transformed with Impulcifer to binaural room impulse responses. See [Processing](https://github.com/jaakkopasanen/Impulcifer#processing) for details.
 
 ## Measurement Gear
-Binaural microphones, audio interface, headphones and speakers are required to measure HRIR. Optionally you can have a calibrated measurement microphone for doing room correction.
+Binaural microphones, audio interface, headphones and speakers are required to measure BRIR. Optionally you can have a calibrated measurement microphone for doing room correction.
 
 Recommendation here is, if you can afford it, to buy Sound Professionals MS-TFB-2 binaural microphones with XLR connectors and Behringer UMC202HD audio interface.
 
 ### Microphones
-Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. Pictured below is the basic model with the hooks cut off and regular foam earplugs glued to help hold the microphones in place.
+Microphones used for BRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. Pictured below is the basic model with the hooks cut off and regular foam earplugs glued to help hold the microphones in place.
 
 Microphones are placed at the ear canal opening or inside the ear canal. Having the mics too far out away from the ear canal could affect how the outer ear affects the sound.
 
@@ -29,7 +31,7 @@ Some commercially available binaural microphones are:
 | [Core Sound high-end binaural microphones with 4060 capsule](http://www.core-sound.com/bk/1.php)                                             | 28 dB  | -34 dB      | $990    |
 | [Core Sound high-end binaural microphones with 4061 capsule](http://www.core-sound.com/bk/1.php)                                             | 23 dB  | -44 dB      | $990    |
 
-Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the HRIR. The noise figures in the table above are not to be trusted blindly. The cheapest sound professionals mics [were tested](https://imgur.com/a/um0wC2P) to provide significantly better noise floor than Primo EM 258 mics even though Primo advertizes a lot lower noise floor for their mics!
+Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the BRIR. The noise figures in the table above are not to be trusted blindly. The cheapest sound professionals mics [were tested](https://imgur.com/a/um0wC2P) to provide significantly better noise floor than Primo EM 258 mics even though Primo advertizes a lot lower noise floor for their mics!
 
 All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
 
@@ -42,7 +44,7 @@ Audio interface is the microphone input for the PC. Excellent noise performance 
 
 Alternative to a normal USB audio interface is a digital recorders which can function as a USB audio interface. Most digital recorders cannot so the options here are limited. One suitable option is [Zoom H1n](https://www.zoom-na.com/products/field-video-recording/field-recording/zoom-h1n-handy-recorder) although optimal results cannot be guaranteed since H1n has a whopping 20 dB higher input noise than Behringer UMC202HD.
 
-Finally it is possible to measuring HRIRs with digital stereo recorders which cannot act as USB audio interface but in this case you have to play the sine sweep on PC, use the recorder without being connected to PC and then manually transfer the recorded files from the recorder's SD card to PC.
+Finally it is possible to measure BRIR with digital stereo recorders which cannot act as USB audio interface but in this case you have to play the sine sweep on PC, use the recorder without being connected to PC and then manually transfer the recorded files from the recorder's SD card to PC.
 
 ### Speakers and Headphones
 ![speakers](https://i.imgur.com/2KHWMA4.jpg)
@@ -51,7 +53,7 @@ In theory any decent speakers and around ear headphones work but the end result 
 
 The sound quality of the speakers and the room largely determine how the end result will sound since the BRIR recorded with Impulcifer will simulate the speakers and the room. Many of the problems in speakers cannot be corrected easily, at least not without extensive anechoic measurement data, and therefore good speakers will in general sound good with the recorded BRIR and bad speakers will sound bad. There are couple of relaxations however. The bass extension is not as critical since the listening will happen with headphones and many headphones can produce lowest frequencies just fine, at least with a bit of EQ. Low sub-bass output will however affect the signal-to-noise ratio in low frequencies which means good bass extension is still preferred. Harmonic distortion of the speakers is also not very important since the measurement method inherently removes all harmonic distortion from the recording. 
 
-Headphones will have major impact on the speaker virtualization quality. Frequency response, which is normally by far the most important aspect of headphones' sound quality, isn't very critical in this application because it will be equalized as a part of the HRIR measurement process. Headphones' other qualities will have direct impact on the end result and therefore fast and well resolving headphones are recommended although any decent pair of around ear headphones can create illusion of listening to speakers in a real room. Some headphones are better suited for for speaker virtualization but it's not well known at this time which elements affect the localization, externalization and plausibility of binaural reproduction. Light weight and comfortable headphones remind of themselves less which makes it easier for the brains to accept speaker sound when wearing headphones. Electrostatic headphones and Sennheiser HD 800 at least have proven themselves as reliable tools for binaural use.
+Headphones will have major impact on the speaker virtualization quality. Frequency response, which is normally by far the most important aspect of headphones' sound quality, isn't very critical in this application because it will be equalized as a part of the BRIR measurement process. Headphones' other qualities will have direct impact on the end result and therefore fast and well resolving headphones are recommended although any decent pair of around ear headphones can create illusion of listening to speakers in a real room. Some headphones are better suited for for speaker virtualization but it's not well known at this time which elements affect the localization, externalization and plausibility of binaural reproduction. Light weight and comfortable headphones remind of themselves less which makes it easier for the brains to accept speaker sound when wearing headphones. Electrostatic headphones and Sennheiser HD 800 at least have proven themselves as reliable tools for binaural use.
 
 ### Sound Device Setup
 Input and output devices in Windows (or whatever OS you are on) need to be configured for the measurement process. One measurement is done with speakers and one with headphones so if you have different output devices (soundcard) for them then you need to configure both. For the sake of simplicity we will here go through the setup for using the audio interface for speaker output, headphone output and microphone input.
@@ -61,7 +63,7 @@ Go to Windows sound settings: Control panel -> Hardware and Sound -> Sound. Sele
 Next go to Recording tab on Windows sound settings, select your input device (audio interface), set it as default and select same format from the Properties as you selected for the output device. ![Output devices](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/input_device.png)
 
 ## Recording with recorder.py
-`recorder.py` is Impulcifers own playback and recording utility. It's used from command line but has been developed specifically for recording HRIRs. A single command with 7.1 speaker system can do the whole recording process.
+`recorder.py` is Impulcifers own playback and recording utility. It's used from command line but has been developed specifically for recording BRIR. A single command with 7.1 speaker system can do the whole recording process.
 
 By default `recorder.py` uses system default input and output sound devices but these can also be specified if needed
 ```bash
@@ -84,8 +86,8 @@ python -m sounddevice
 
 If recorder fails to work even after playing around with sound devices and host APIs you might need to fall back to the old way of [Recording with Audacity](https://github.com/jaakkopasanen/Impulcifer/wiki/Recording-with-Audacity).
 
-### Stereo HRIR
-It's wise to start by recording and processing a simple stereo HRIR which doesn't include any surround channels. This is a simpler introduction into the recording process and once you have the stereo HRIR nailed down you can continue to multi-channel HRIRs.
+### Stereo BRIR
+It's wise to start by recording and processing a simple stereo BRIR which doesn't include any surround channels. This is a simpler introduction into the recording process and once you have the stereo BRIR nailed down you can continue to multi-channel BRIR.
 
 When you have your sound devices set up like described above, you can start recording. Headphones should be measred first because putting the headphones on and taking them off might move the microphones if they are not secured well and while this isn't necessarily catastrophic we'll want the microphones to be in the same position for both the headphone measurement and the speaker measurement. For this reason the headphone measurement has to be made again every time they are taken off, so you cannot reuse headphone measurement from one measurement session with the future measurements.
 
@@ -107,21 +109,21 @@ python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93H
 ```
 You should hear frequency sweep first from the left speaker and then from the right speaker. Check the headroom and adjust speaker volume or microphone level if needed.
 
-Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [Processing](https://github.com/jaakkopasanen/Impulcifer#processing) for more details.
+Congratulations, you have your first BRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [Processing](https://github.com/jaakkopasanen/Impulcifer#processing) for more details.
 ```bash
 python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
 
-### Surround HRIRs
-There are multiple ways of creating surround HRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
+### Surround BRIR
+There are multiple ways of creating surround BRIR files, even without having an access to a surround speaker setup. You can experiment with different ways and see which provide the best results for you.
 
-Headphone recording is the same for all of the recording setups and won't be repeated later in the guide. This is the first step of any HRIR recording process.
+Headphone recording is the same for all of the recording setups and won't be repeated later in the guide. This is the first step of any BRIR recording process.
 ```bash
 python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/headphones.wav"
 ```
 
 #### Recording with Surround Speakers
-The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround HRIR with stereo pair or mono might turn out to be better.
+The simplest way is to use 7.1 surround speaker setup to play sine sweeps on all 7 speakers. This is an easy and fast way to do the recording because the whole thing will be done in less than a minute. The obvious caveat here is that you'll need an access to 7.1 speaker system. If the side and rear speakers are not placed well then recording surround BRIR with stereo pair or mono might turn out to be better.
 
 Most of the measurement process is the same as for stereo recording. Surround sine sweep sequence WAV file is required which can be generated if it doesn't exist in data folder
 ```bash
@@ -135,7 +137,7 @@ python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz
 ```
 
 #### Recording with Stereo Speakers
-7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
+7 channel BRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
 
 Standard 7.1 surround speaker setup defines the speaker angles to be
 - **FL** 30 degrees left
@@ -146,7 +148,7 @@ Standard 7.1 surround speaker setup defines the speaker angles to be
 - **BL** 150 degrees left
 - **SL** 90 degrees left
 
-All but front center speaker are 60 degrees apart from it's neighbors and this is assumed and required to get the speaker angles right in the 7 channel HRIR. If the angle between the physical left speaker and the physical right speaker is less than 60 degrees, there will be more than 60 degrees between virtual side left and virtual front left, between virtual side right and virtual front right and between virtual back left and virtual back right. Having an angle greater than 60 degrees between speakers will often cause a gap in imaging in the middle of the two speakers. This might not be catastrophic because pinpoint imaging outside of front speakers is not crucial.
+All but front center speaker are 60 degrees apart from it's neighbors and this is assumed and required to get the speaker angles right in the 7 channel BRIR. If the angle between the physical left speaker and the physical right speaker is less than 60 degrees, there will be more than 60 degrees between virtual side left and virtual front left, between virtual side right and virtual front right and between virtual back left and virtual back right. Having an angle greater than 60 degrees between speakers will often cause a gap in imaging in the middle of the two speakers. This might not be catastrophic because pinpoint imaging outside of front speakers is not crucial.
 
 Similarly if the angle between the physical speakers is greater than 60 degrees then there might be a gap in the center of the sound image. This is going to be a lot worse than the previous alternative because vocals and other important things are often placed in the middle of the front speakers' image. Fortunately the speaker angle can be adjusted very easily without moving the speakers. Simply move closer towards the front center for larger speaker angle or further away for smaller speaker angle.
 
@@ -160,7 +162,7 @@ Let's take a look at the 4 stages of the recording process. This example is usin
 | ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing. Run `python recorder.py --play="data/sweep-seg-FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`        |
 
 ##### Moving Speakers Around
-An alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
+An alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the BRIR. Here is one option how to do it.
 
 |                                      |                                                                                                                                                                                                                                                                                                         |
 |--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
