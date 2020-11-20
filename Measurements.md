@@ -63,7 +63,7 @@ Go to Windows sound settings: Control panel -> Hardware and Sound -> Sound. Sele
 Next go to Recording tab on Windows sound settings, select your input device (audio interface), set it as default and select same format from the Properties as you selected for the output device. ![Output devices](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/input_device.png)
 
 ## Recording with recorder.py
-`recorder.py` is Impulcifers own playback and recording utility. It's used from command line but has been developed specifically for recording BRIR. A single command with 7.1 speaker system can do the whole recording process.
+`recorder.py` is Impulcifers own playback and recording utility. It's used from command line and has been developed specifically for recording BRIRs. A single command with 7.1 speaker system can do the whole recording process.
 
 By default `recorder.py` uses system default input and output sound devices but these can also be specified if needed
 ```bash
@@ -101,7 +101,7 @@ This will play ascending sine sweep first on the left side and then on the right
 
 Recorder will report the recording headroom at the end. Headroom should ideally be close to 0.0 dB without actually being that. If the reported headroom is 0.0 dB, this in most cases means the audio clipped and the recording is ruined. In this case adjust microphone level down and re-run the recording. You can also try increase headphone volume or microphone level if the headroom is a lot larger than 6 dB.
 
-Speaker recording for a stereo setup goes exactly like the headphone recording. Unplug and take off your headphones and set the volume on speakers to a comfortable high level.
+Speaker recording for a stereo setup goes exactly like the headphone recording. Unplug and take off your headphones and set the volume on speakers to a comfortable high level. You may enable room correction EQ at this point if you have such an option. Keep in mind that any room correction used during these measurements must also be enabled during room correction measurements if those are to be done later.
 
 Run recorder again with different output file:
 ```bash
@@ -205,6 +205,8 @@ Impulcifer can handle room measurments for each individual speaker-ear pair. The
 This level of precision is optional however. The process can be made easier by recording only one room measurement. In this case the file name lacks the last part indicating the ear and would be for example `room-FL,FR.wav`. The generic measurement can be repeated for a multi-position measurement by adding an argument `--append` which will tell `recorder.py` that the new tracks are to be appended to the end of the existing file.
 
 It is also possible to combine these two methods. A more precise measurement could be done for front speakers only and the rest can be handled with the generic measurement.
+
+Room correction is no replacement for good speakers and physical room treatment. Speakers often have issues which cannot be corrected with equalization and the room frequency response measurement doens't represent the room acoustics the same way as human ears and brains perceive it. Optimal results will be had in a professionally treated room with high quality speaker. Live room correction can be used during the binaural and room measurements but if the live room correction has been correctly set up, Impulcifer's room correction might not change the results a lot. Room correction must be used during room measurements if it was used during binaural measurements!
 
 ### Room Measurements with recorder.py
 `recorder.py` can be used for room measurements too. Some audio interfaces and USB connected measurement microphones will always output stereo signal even if the microphone itself is only mono. Impulcifer however cannot handle stereo room measurements and therefore it's required to force the recordings to mono. `recorder.py` can do this with an option `--channels=1`. Room measurement microphone can be made the default input device in the operating system's audio settings or by specifying the input device for recorder with `--input_device="Umik-1"`.
