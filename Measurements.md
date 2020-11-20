@@ -6,11 +6,12 @@ Binaural microphones, audio interface, headphones and speakers are required to m
 Recommendation here is, if you can afford it, to buy Sound Professionals MS-TFB-2 binaural microphones with XLR connectors and Behringer UMC202HD audio interface.
 
 ### Microphones
-Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. They have a small electret capsule and a plastic hook which helps securing the microphones. Pictured below is the basic model with cable taped to a loop in order to get the cable exit ears from front and help further hold the microphones in place.
+Microphones used for HRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. Pictured below is the basic model with the hooks cut off and regular foam earplugs glued to help hold the microphones in place.
 
 Microphones are placed at the ear canal opening or inside the ear canal. Having the mics too far out away from the ear canal could affect how the outer ear affects the sound.
 
-![Binaural microphones](https://raw.githubusercontent.com/jaakkopasanen/Impulcifer/master/img/mics.jpg)
+| ![](https://i.imgur.com/4oRfpAe.jpg) | ![](https://i.imgur.com/grIrSc5.jpg) |
+|-|-|
 
 Some commercially available binaural microphones are:
 
@@ -35,7 +36,7 @@ All of these mics are electret microphones and as such require bias voltage (plu
 ### Audio Interface
 ![Audio interface](https://images-na.ssl-images-amazon.com/images/I/71f0bReXkOL._SL1500_.jpg)
 
-Audio interface is the microphone input for the PC. Excellent noise performance can be had very cheaply with [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) but other popular options such as [Focusrite 2i2 2.Gen](https://www.youtube.com/watch?v=FdH5cnjmfUc) should work just as well. Just make sure the audio interface has two microphone inputs!
+Audio interface is the microphone input for the PC. Excellent noise performance can be had very cheaply with [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) or UMC204HD if more features are needed for other purposes but other popular options such as [Focusrite 2i2 2.Gen](https://www.youtube.com/watch?v=FdH5cnjmfUc) should work just as well. Just make sure the audio interface has two microphone inputs!
 
 **When using audio interface that can provide phantom power make sure you never, ever have it turned on if you are about to plug in anything else than microphones which require phantom power! 48 volts is enough to fry any electronics device!**
 
@@ -48,9 +49,9 @@ Finally it is possible to measuring HRIRs with digital stereo recorders which ca
 
 In theory any decent speakers and around ear headphones work but the end result will depend on the performance of the speakers and headphones.
 
-Low harmonic distortion is wanted for the speakers because measurements should be done with relatively high volume for better signal to noise ratio. Exponential sine sweep measurement method used by Impulcifer cancels out most of the harmonic distortion of the speakers but some residual distortion may remain. Frequency response and transient response is not so important because Impulcifer can do room correction better than what is physically possible with real speakers and sine sweeps don't have transients at all so that aspect of the speakers isn't modeled by HRIR. All in all speakers don't have to be expensive high-end devices but any decent affordable HiFi speaker should do the job sufficiently.
+The sound quality of the speakers and the room largely determine how the end result will sound since the BRIR recorded with Impulcifer will simulate the speakers and the room. Many of the problems in speakers cannot be corrected easily, at least not without extensive anechoic measurement data, and therefore good speakers will in general sound good with the recorded BRIR and bad speakers will sound bad. There are couple of relaxations however. The bass extension is not as critical since the listening will happen with headphones and many headphones can produce lowest frequencies just fine, at least with a bit of EQ. Low sub-bass output will however affect the signal-to-noise ratio in low frequencies which means good bass extension is still preferred. Harmonic distortion of the speakers is also not very important since the measurement method inherently removes all harmonic distortion from the recording. 
 
-Headphones will have major impact on the speaker virtualization quality. Frequency response, which is normally by far the most important aspect of headphones' sound quality, isn't very critical in this application because it will be equalized as a part of the HRIR measurement process. Headphones' other qualities will have direct impact on the end result and therefore fast and well resolving headphones are recommended although any decent pair of around ear headphones can create illusion of listening to speakers in a real room. Some headphones are better suited for for speaker virtualization but it's quite not known at this time which elements affect the localization, externalization and plausibility of binaural reproduction. Electrostatic headphones and Sennheiser HD 800 at least have proven themselves as reliable tools for binaural use.
+Headphones will have major impact on the speaker virtualization quality. Frequency response, which is normally by far the most important aspect of headphones' sound quality, isn't very critical in this application because it will be equalized as a part of the HRIR measurement process. Headphones' other qualities will have direct impact on the end result and therefore fast and well resolving headphones are recommended although any decent pair of around ear headphones can create illusion of listening to speakers in a real room. Some headphones are better suited for for speaker virtualization but it's not well known at this time which elements affect the localization, externalization and plausibility of binaural reproduction. Light weight and comfortable headphones remind of themselves less which makes it easier for the brains to accept speaker sound when wearing headphones. Electrostatic headphones and Sennheiser HD 800 at least have proven themselves as reliable tools for binaural use.
 
 ### Sound Device Setup
 Input and output devices in Windows (or whatever OS you are on) need to be configured for the measurement process. One measurement is done with speakers and one with headphones so if you have different output devices (soundcard) for them then you need to configure both. For the sake of simplicity we will here go through the setup for using the audio interface for speaker output, headphone output and microphone input.
@@ -106,7 +107,7 @@ python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93H
 ```
 You should hear frequency sweep first from the left speaker and then from the right speaker. Check the headroom and adjust speaker volume or microphone level if needed.
 
-Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer.
+Congratulations, you have your first HRIR measurement finished. Now you need to process the sine sweep recordings into head related impulse responses with Impulcifer. See [Processing](https://github.com/jaakkopasanen/Impulcifer#processing) for more details.
 ```bash
 python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
 ```
@@ -132,10 +133,6 @@ Speaker recording requires different sweep sequence file and needs to write a fi
 ```bash
 python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL,FC,FR,SR,BR,BL,SL.wav"
 ```
-Impulcifer reads the speaker order from the file name so the processing step stays the same
-```bash
-python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
-```
 
 #### Recording with Stereo Speakers
 7 channel HRIR can be recorded with a stereo speaker pair either by looking at 4 different directions or moving speakers around in the room. In both cases a stereo sequence sine sweep is used and 4 different recordings are made.
@@ -160,12 +157,7 @@ Let's take a look at the 4 stages of the recording process. This example is usin
 | ![](https://i.imgur.com/qa0ND1b.png) | **Step 1** Looking in the middle of the speakers. This is what is done during stereo recording process. The physical left speaker stays front left speaker and the physical right speaker stays front right speaker. Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FL,FR.wav"`      |
 | ![](https://i.imgur.com/6nocIoN.png) | **Step 2** Looking 120 degrees left. The physical left speaker is at the direction of side right speaker (90 degrees right) and the physical right speaker is at the direction of back right speaker (150 degrees right). Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/SR,BR.wav"` |
 | ![](https://i.imgur.com/cnHP993.png) | **Step 3** Looking 120 degrees right. The physical left speaker is at the direction of back left speaker (150 degrees left) and the physical right speaker is at the direction of side left speaker (90 degrees left). Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BL,SL.wav"`    |
-| ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`        |
-
-Once again command for processing stays the same
-```bash
-python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
-```
+| ![](https://i.imgur.com/3gWtLgh.png) | **Step 4** Looking directly at the physical right speaker which becomes front center speaker. The physical left speaker doesn't match any of the surround setup speaker directions so we will ignore it when processing. Run `python recorder.py --play="data/sweep-seg-FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`        |
 
 ##### Moving Speakers Around
 An alternative way to the panorama method above is to move the speakers around in the room. The same principle holds that in each step the physical speakers' directions must match some of the virtual speakers in the HRIR. Here is one option how to do it.
@@ -177,13 +169,8 @@ An alternative way to the panorama method above is to move the speakers around i
 | ![](https://i.imgur.com/QBYaSF9.png) | **Step 3** The physical left speaker moved to the location of back left speaker and the physical right speaker moved to the location of the back right speaker. Run `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BL,BR.wav"`. |
 | ![](https://i.imgur.com/6MY7OZk.png) | **Step 4** The physical left speaker moved to the center and the physical right speaker is at it's own position. The sine sweep won't be played at the right speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/FC.wav"`. |
 
-Processing is the same old
-```bash
-python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
-```
-
 #### Recording with Mono Speaker
-Recording process with a single speaker is similar to two speakers but this time sine sweep is played only on one speaker, either left or right. This guide assumes the single speaker is connected to left speaker terminals in the amplifier thus we'll play sine sweeps on the left channel.
+Recording process with a single speaker is similar to two speakers but this time sine sweep is played only on one speaker, either left or right. This guide assumes the single speaker is connected to left speaker terminals in the amplifier thus we'll play sine sweeps on the left channel by using sine sweep file `data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav`. Right speaker can be used by playing file `data/sweep-seg-FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav`.
 
 Speakers can be recorded in any order, here we'll start from front left and continue clockwise.
 
@@ -197,7 +184,102 @@ Speakers can be recorded in any order, here we'll start from front left and cont
 | ![](https://i.imgur.com/o3h32v7.png) | **Step 6** Looking 150 degrees right of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/BL.wav"`.                                                                                                    |
 | ![](https://i.imgur.com/hSuQ8sP.png) | **Step 7** Looking 90 degrees right of the speaker. Run `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/SL.wav"`.                                                                                                     |
 
-And the processing goes as usual
+## Room Correction
+Impulcifer can correct room acoustics with equalization based on frequency response measurement. The measurements need to be done with a calibrated
+measurement microphone instead of the binaural microphones which were used for all the other measurements.
+[MiniDSP UMIK-1](https://www.minidsp.com/products/acoustic-measurement/umik-1) is a popular measurment microphone which comes with the calibration
+data.
+
+![](https://i.imgur.com/LElLp9L.jpg)
+
+The idea is perform the room measurement with the measurement microphone in the same position where the binaural room measurements were done. Room acoustics change quite a lot depending on the location and therefore it's important to ensure the positioning is as precise as possible. Impulcifer has the added benefit that the "listening position" doesn't change since the BRIR is a snapshot in time and space. This makes it possible to control the room measurement microphone placement with utmost precision.
+
+`webcam.html` contains a small webapp which can help in this task. Open the file in browser and you'll be able to take photos of your listening position while measuring binaural room responses. The webapp will then overlay the live camera feed with the photo which makes it easy to place the room measurement microphone in the same location as where the binaural microphone capsules were at each stage.  Picture below is a screenshot of the webapp taken during measurement session with two speakers. There are 7 slots for 7 photos and the currently active slot is overlaid with the live feed from the camera. The grey stick is the room measurement microphone which is placed at the location of the ear canal entrance of left ear.
+
+![](https://i.imgur.com/dwhY4Bn.png)
+
+Impulcifer can handle room measurments for each individual speaker-ear pair. The room measurement filenames tell Impulcifer which speaker-ear pairs should be corrected based on which room measurements. The file name convention is `room-<speaker1>,<speaker2>,<...>,<speakerN>-<left|right>.wav` where the speakers are the virtual speakers and the last part is either *left* or *right*, indicating the ear. The file name for the situation in the picture above would have to be `room-FL,FR-left.wav` since this position will capture the front left and right virtual speakers using two physical speakers and the microphone is placed at the left ear. Getting room measurements for all 7 virtual speakers and 2 ears using only one physical speaker would require 14 separate recordings with a single room measurement microphone.
+
+This level of precision is optional however. The process can be made easier by recording only one room measurement. In this case the file name lacks the last part indicating the ear and would be for example `room-FL,FR.wav`. The generic measurement can be repeated for a multi-position measurement by adding an argument `--append` which will tell `recorder.py` that the new tracks are to be appended to the end of the existing file.
+
+It is also possible to combine these two methods. A more precise measurement could be done for front speakers only and the rest can be handled with the generic measurement.
+
+### Room Measurements with recorder.py
+`recorder.py` can be used for room measurements too. Some audio interfaces and USB connected measurement microphones will always output stereo signal even if the microphone itself is only mono. Impulcifer however cannot handle stereo room measurements and therefore it's required to force the recordings to mono. `recorder.py` can do this with an option `--channels=1`. Room measurement microphone can be made the default input device in the operating system's audio settings or by specifying the input device for recorder with `--input_device="Umik-1"`.
+
+All of the following commands assume the room measurement microphone is MiniDSP UMIK-1.
+
+#### Recording Room with Surround Speakers
+| Setup | Command |
+|-|-|
+| **Step 1** Place the microphone at the location of the *left* ear during binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FC,FR,SR,BR,BL,SL-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 2** Place the microphone at the location of the *right* ear during binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FC,FR,SR,BR,BL,SL-right.wav" --input_device="Umik-1" --channels=1` |
+
+Alternatively it's possible to do only one measurement by placing the microphone in the location of the center of the head during binaural measurements.
 ```bash
-python impulcifer.py --test_signal=data\sweep-6.15s-48000Hz-32bit-2.93Hz-24000Hz.pkl --dir_path=data\my_hrir 
+python recorder.py --play="data/sweep-seg-FL,FC,FR,SR,BR,BL,SL-7.1-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FC,FR,SR,BR,BL,SL.wav" --input_device="Umik-1" --channels=1
 ```
+
+#### Recording Room with Stereo Speakers
+| Setup | Command |
+|-|-|
+| **Step 1** Place the microphone at the location of the *left* ear during FL, FR binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FR-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 2** Place the microphone at the location of the *right* ear during FL and FR binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FR-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 3** Place the microphone at the location of the *left* ear during SR, BR binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SR,BR-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 4** Place the microphone at the location of the *right* ear during SR, BR binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SR,BR-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 5** Place the microphone at the location of the *left* ear during BL, SL binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BL,SL-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 6** Place the microphone at the location of the *right* ear during BL, SL binaural measurements | `python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BL,SL-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 6 A** Place the microphone at the location of the *left* ear during FC measurement **if** the FC was measured with FL | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 6 B** Place the microphone at the location of the *left* ear during FC measurement **if** the FC was measured with FR | `python recorder.py --play="data/sweep-seg-FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 7 A** Place the microphone at the location of the *right* ear during FC measurement **if** the FC was measured with FL | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 7 B** Place the microphone at the location of the *right* ear during FC measurement **if** the FC was measured with FR | `python recorder.py --play="data/sweep-seg-FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-right.wav" --input_device="Umik-1" --channels=1` |
+
+Alternatively it's possible to do only one measurement by placing the microphone in the location of the center of the head during binaural measurements.
+```bash
+python recorder.py --play="data/sweep-seg-FL,FR-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL,FR.wav" --input_device="Umik-1" --channels=1
+```
+The same measurement applies for all virtual speakers pairs since all of the binaural measurements were made with two physical speakers.
+
+Copy the file to cover the other speakers too.
+```bash
+# Windows
+copy data\my_hrir\room-FL,FR.wav data\my_hrir\room-SR,BR.wav
+copy data\my_hrir\room-FL,FR.wav data\my_hrir\room-BL,SL.wav
+# if FC was recorded with FL
+copy data\my_hrir\room-FL,FR.wav data\my_hrir\room-FC,X.wav
+# if FC was recorded with FR
+copy data\my_hrir\room-FL,FR.wav data\my_hrir\room-X,FC.wav
+
+# Linux and Max
+cp data/my_hrir/room-FL,FR.wav data/my_hrir/room-SR,BR.wav
+cp data/my_hrir/room-FL,FR.wav data/my_hrir/room-BL,SL.wav
+# if FC was recorded with FL
+cp data/my_hrir/room-FL,FR.wav data/my_hrir/room-FC,X.wav
+# if FC was recorded with FR
+cp data/my_hrir/room-FL,FR.wav data/my_hrir/room-X,FC.wav
+```
+The `X` in the last file name tells Impulcifer to omit the track.
+
+#### Recording Room with Mono Speaker
+| Setup | Command |
+|-|-|
+| **Step 1** Place the microphone at the location of the *left* ear during FL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 2** Place the microphone at the location of the *right* ear during FL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FL-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 3** Place the microphone at the location of the *left* ear during FC binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 4** Place the microphone at the location of the *right* ear during FC binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FC-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 5** Place the microphone at the location of the *left* ear during FR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FR-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 6** Place the microphone at the location of the *right* ear during FR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-FR-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 7** Place the microphone at the location of the *left* ear during SR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SR-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 8** Place the microphone at the location of the *right* ear during SR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SR-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 9** Place the microphone at the location of the *left* ear during BR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BR-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 10** Place the microphone at the location of the *right* ear during BR binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BR-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 11** Place the microphone at the location of the *left* ear during BL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BL-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 12** Place the microphone at the location of the *right* ear during BL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-BL-right.wav" --input_device="Umik-1" --channels=1` |
+| **Step 13** Place the microphone at the location of the *left* ear during SL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SL-left.wav" --input_device="Umik-1" --channels=1` |
+| **Step 14** Place the microphone at the location of the *right* ear during SL binaural measurement | `python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room-SL-right.wav" --input_device="Umik-1" --channels=1` |
+
+Alternatively it's possible to do only one measurement by placing the microphone in the location of the center of the head during binaural measurements.
+```bash
+python recorder.py --play="data/sweep-seg-FL-stereo-6.15s-48000Hz-32bit-2.93Hz-24000Hz.wav" --record="data/my_hrir/room.wav" --input_device="Umik-1" --channels=1
+```
+The same measurement applies for all virtual speakers since all of the binaural measurements were made with a single physical speaker. 
