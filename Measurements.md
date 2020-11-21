@@ -5,7 +5,7 @@ The recordings cannot be used as is but need to be transformed with Impulcifer t
 ## Measurement Gear
 Binaural microphones, audio interface, headphones and speakers are required to measure BRIR. Optionally you can have a calibrated measurement microphone for doing room correction.
 
-Recommendation here is, if you can afford it, to buy Sound Professionals MS-TFB-2 binaural microphones with XLR connectors and Behringer UMC202HD audio interface.
+Recommendation here is, if you can afford it, to buy [The Sound Professionals MS-TFB-2 binaural microphones with XLR connectors](https://www.soundprofessionals.com/cgi-bin/gold/item/MS-TFB-2-MOG-XLR) and [Behringer UMC202HD](https://www.youtube.com/watch?v=YquAMkHJYjA) audio interface. More budget friendly option is to buy the [SP-TFB-2](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) mics, two [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) adapters and [J&D female stereo to 2x male mono Y-splitter](https://www.amazon.com/gp/product/B0785VKZW4). Even cheaper option is to use two [Primo EM258 capsules](https://micbooster.com/primo-microphone-capsules/97-primo-em258-mono-module-with-35mm-plug-10m.html) instead of The Sound Professionals mics (and Y-splitter).
 
 ### Microphones
 Microphones used for BRIR measurements need to be small enough to fit inside your ears and have some kind of plug or hook for keeping the microphone capsule in place during the measurements. [The Sound Professionals binaural microphones](https://www.soundprofessionals.com/cgi-bin/gold/item/SP-TFB-2) have been proven to work well for the task. Pictured below is the basic model with the hooks cut off and regular foam earplugs glued to help hold the microphones in place.
@@ -33,8 +33,6 @@ Some commercially available binaural microphones are:
 
 Low noise is very desirable for the binaural microphones because lower noise means better signal to noise ratio for the BRIR. The noise figures in the table above are not to be trusted blindly. The cheapest sound professionals mics [were tested](https://imgur.com/a/um0wC2P) to provide significantly better noise floor than Primo EM 258 mics even though Primo advertizes a lot lower noise floor for their mics!
 
-All of these mics are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. USB audio interfaces don't normally have plug-in power and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules. [RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
-
 ### Audio Interface
 ![Audio interface](https://images-na.ssl-images-amazon.com/images/I/71f0bReXkOL._SL1500_.jpg)
 
@@ -45,6 +43,11 @@ Audio interface is the microphone input for the PC. Excellent noise performance 
 Alternative to a normal USB audio interface is a digital recorders which can function as a USB audio interface. Most digital recorders cannot so the options here are limited. One suitable option is [Zoom H1n](https://www.zoom-na.com/products/field-video-recording/field-recording/zoom-h1n-handy-recorder) although optimal results cannot be guaranteed since H1n has a whopping 20 dB higher input noise than Behringer UMC202HD.
 
 Finally it is possible to measure BRIR with digital stereo recorders which cannot act as USB audio interface but in this case you have to play the sine sweep on PC, use the recorder without being connected to PC and then manually transfer the recorded files from the recorder's SD card to PC.
+
+### Connecting Mics to Audio Interface
+All of the mics above are electret microphones and as such require bias voltage (plug-in power) between 2 to 12 volts. These are typically designed to be used with digital recorders. USB audio interfaces don't normally have plug-in power, only phantom power, and therefore cannot be used with electret mics directly. XLR versions of The Sound Professionals mics have adapters which convert 48 volts of phantom power to 9 or 12 volts of plug-in power for the capsules and Core sound mics come with a battery box so they can be used with audio interfaces without turning on phantom power. 
+
+[RØDE VXLR+](https://www.rode.com/accessories/vxlrplus) is phantom power XLR to plug-in power 3.5 mm adapter which should work with practically all electret mics and audio interfaces. Using two RØDE adapters (one for each channel) requires 2x mono 3.5mm jack connectors. Primo EM258 mono capsules from FEL Communications work directly but many others require a *3.5 mm female stereo to 2x 3.5 mm male mono Y-splitter* such as [the one from J&D](https://www.amazon.com/gp/product/B0785VKZW4). The J&D cable's Amazon listing has (had) incorrect title but the picture with two male mono jacks is correct. The cable is available in other region Amazon stores too.
 
 ### Speakers and Headphones
 ![speakers](https://i.imgur.com/2KHWMA4.jpg)
